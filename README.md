@@ -63,7 +63,7 @@ wget -O copy.txt awacha.com/foo
 
 ## Local development
 
-Run the server with Go 1.25.8 or later.
+Run the server with Go 1.27 or later.
 
 ```bash
 go run .
