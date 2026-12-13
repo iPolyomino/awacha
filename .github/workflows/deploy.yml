@@ -11,7 +11,12 @@ jobs:
       contents: "read"
       id-token: "write"
     steps:
-      - uses: "actions/checkout@v3"
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go test ./...
+      - run: go vet ./...
       - id: "auth"
         name: "Authenticate to Google Cloud"
         uses: "google-github-actions/auth@v1"
@@ -21,4 +26,4 @@ jobs:
       - id: "deploy"
         uses: "google-github-actions/deploy-appengine@v1"
       - id: "test"
-        run: 'curl -s -i "${{ steps.deploy.outputs.url }}"'
+        run: 'curl --fail --silent --show-error --max-time 60 "${{ steps.deploy.outputs.url }}"'
