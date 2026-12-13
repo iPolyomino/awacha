@@ -34,72 +34,74 @@
   <main>
     <h1>awacha</h1>
     <hr />
-    <p>"awacha" is a simple note web application.</p>
-    <p>You can upload and download text data on the web from the terminal.</p>
+    <p>awacha lets you share short plain-text notes between devices.</p>
+    <p>Save a note from your terminal and open the same URL on your phone. No account is required.</p>
 
     <section>
       <h2>Usage</h2>
-      <p>You can POST to any URL after slash of ``awacha.com/''.</p>
-      <p>If POST to same URL, the saved text will be overwrite.</p>
-      <h3>Example of use</h3>
+      <p>Choose a unique name for your note. Replace <code>foo</code> in each example with that name.</p>
+      <p>Posting to an existing name replaces the entire note. All names are shared by everyone.</p>
+      <h3>Ways to use awacha</h3>
       <div>
         <ul>
-          <li>You want to copy the configuration file to my new computer</li>
-          <li>You have multiple computers and want to share a (long) URL</li>
-          <li>You want to share text data temporarily</li>
+          <li>Send a long link to your phone by typing a short note URL.</li>
+          <li>Write a shopping list in the demo below and read it on another device.</li>
+          <li>Share a few lines of command output without creating a file.</li>
         </ul>
         <h4>Note</h4>
         <p>
-          <strong>Do not upload sensitive documents.</strong> Awacha is a note
-          application that does not require authentication. In other words,
-          anyone can update, view, or delete the note you created.
+          <strong>Never share secrets.</strong> Anyone can read, replace, or delete a note.
+          HTTP traffic can also be read or modified in transit.
         </p>
       </div>
-      <h3>Example</h3>
+      <h3>Examples</h3>
       <div>
-        <h4>Create note</h4>
+        <h4>Save a note</h4>
         <code>
           <ul>
-            <li>$ curl -X POST -d "hello world" awacha.com/helloworld</li>
+            <li>$ curl -d "bar" awacha.com/foo</li>
             <li>&gt; Created</li>
           </ul>
         </code>
-        You can also send a text file.
+        <h4>Read it on another device</h4>
+        Open <code>awacha.com/foo</code> in a browser or run:
         <code>
           <ul>
-            <li>
-              # Create a file to send in advance.
-              <samp>(e.g., .vimrc)</samp>
-            </li>
-            <li>
-              $ curl -X POST --data-binary @$HOME/.vimrc awacha.com/vimrc
-            </li>
+            <li>$ curl awacha.com/foo</li>
+            <li>&gt; bar</li>
+          </ul>
+        </code>
+        <h4>Replace it with command output</h4>
+        Pipe the current date and time into curl. The <code>@-</code> tells curl to read from the pipe.
+        <code>
+          <ul>
+            <li>$ date | curl --data-binary @- awacha.com/foo</li>
             <li>&gt; Created</li>
           </ul>
         </code>
-        <h4>Get note</h4>
+        <h4>Share a small text file</h4>
+        Use <code>@</code> before the filename to send its contents.
+        Keep the file under 2 KB. Longer notes may be cut off.
         <code>
           <ul>
-            <li>$ curl awacha.com/helloworld</li>
-            <li>&gt; hello world</li>
+            <li>$ curl --data-binary @list.txt awacha.com/foo</li>
+            <li>&gt; Created</li>
           </ul>
         </code>
-        You can also save the file using the <code>wget</code> command.
+        Save the note on another device with curl or wget. awacha adds a newline when you read a note.
         <code>
           <ul>
-            <li>$ wget awacha.com/vimrc -o .vimrc</li>
-            <li>$ cat .vimrc</li>
-            <li>&gt; syntax on</li>
-            <li>&gt; set fenc=utf-8</li>
-            <li>&gt; set nobackup</li>
-            <li>&gt; set noswapfile</li>
+            <li>$ curl -o copy.txt awacha.com/foo</li>
+            <li>$ wget -O copy.txt awacha.com/foo</li>
           </ul>
         </code>
-        <h4>Delete note</h4>
+        <h4>Delete the note</h4>
         <code>
           <ul>
-            <li>$ curl -X DELETE awacha.com/helloworld</li>
+            <li>$ curl -X DELETE awacha.com/foo</li>
             <li>&gt; Deleted</li>
+            <li>$ curl awacha.com/foo</li>
+            <li>&gt; Not Found</li>
           </ul>
         </code>
       </div>
@@ -153,7 +155,7 @@
     <section>
       <h2>Copyright</h2>
       <div>
-        <p>&copy; 2019-2024 <a href="https://polyomino.jp">Hagi</a></p>
+        <p>&copy; 2019-2026 <a href="https://polyomino.jp">Hagi</a></p>
       </div>
     </section>
   </main>
