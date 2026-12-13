@@ -1,7 +1,67 @@
-                          _           
-                         | |          
-  __ ___      ____ _  ___| |__   __ _ 
- / _` \ \ /\ / / _` |/ __| '_ \ / _` |
-| (_| |\ V  V / (_| | (__| | | | (_| |
- \__,_| \_/\_/ \__,_|\___|_| |_|\__,_|
+AWACHA(7)                     awacha Manual                     AWACHA(7)
 
+NAME
+       awacha - share short plain-text notes between devices
+
+SYNOPSIS
+       curl awacha.com
+       curl -d "TEXT" awacha.com/NAME
+       curl awacha.com/NAME
+       curl -X DELETE awacha.com/NAME
+
+DESCRIPTION
+       Choose a unique NAME without slashes. Use the same URL on another
+       device to read the note with curl or a browser.
+
+       All notes are public. Anyone can read, replace, or delete a note
+       without signing in. Never send secrets.
+
+METHODS
+       POST    Create or replace the entire note. Returns 201 Created.
+
+       GET     Return the text with a newline appended. If the note does
+               not exist, return 404 Not Found.
+
+       DELETE  Remove the note. Returns 200 OK with the message Deleted.
+
+EXAMPLES
+       Replace foo with your own note name throughout these examples.
+
+       Save a note and read it back:
+
+           $ curl -d "bar" awacha.com/foo
+           Created
+           $ curl awacha.com/foo
+           bar
+
+       Replace the note with command output. The @- reads from stdin:
+
+           $ date | curl --data-binary @- awacha.com/foo
+           Created
+
+       Send a small text file and save a copy on another device:
+
+           $ curl --data-binary @list.txt awacha.com/foo
+           Created
+           $ curl -o copy.txt awacha.com/foo
+
+       Delete the note and check that it is gone:
+
+           $ curl -X DELETE awacha.com/foo
+           Deleted
+           $ curl awacha.com/foo
+           Not Found
+
+LIMITS
+       Keep notes under 2048 bytes. Longer input may be truncated even
+       when the server replies Created. Retention is not guaranteed.
+
+SECURITY
+       HTTP traffic is unencrypted. Verify the text before using it,
+       especially before running commands or scripts.
+
+SEE ALSO
+       curl(1), wget(1)
+       https://awacha.com/  (browser demo, privacy and terms of use)
+
+awacha                                                          AWACHA(7)
